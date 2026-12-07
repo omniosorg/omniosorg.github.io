@@ -20,7 +20,7 @@
         {% assign items = mycat.items | sort: 'order' %}
         {% for item in items %}
             {% if item.show_in_sidebar %}
-            <li><a href="{{ item.url | prepend: site.baseurl }}.html"
+            <li><a href="{% if item.external_url %}{{ item.external_url }}{% else %}{{ item.url | prepend: site.baseurl }}.html{% endif %}"
                 class="orange-text {% if item.url == page.url %}active{% endif %}">{{ item.title }}</a></li>
             {% endif %}
         {% endfor %}
